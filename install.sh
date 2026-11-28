@@ -8,6 +8,11 @@ install_hm_plan() { # Accept an explicit user directory for isolated verificatio
     for required in SKILL.md references/STANDARD.md references/implementation-plan.md; do # Catch incomplete checkouts before changing anything.
         [[ -f "$source_dir/$required" && -r "$source_dir/$required" ]] || { echo "Отсутствует $source_dir/$required" >&2; return 1; } # Name the missing resource.
     done # Complete the source check.
+    local checkout="$source_dir/../../.." # Git may materialize symlinks as plain one-line path files.
+    if ! cmp -s "$source_dir/references/STANDARD.md" "$checkout/STANDARD.md" || ! cmp -s "$source_dir/references/implementation-plan.md" "$checkout/templates/implementation-plan.md"; then # Verify both bundled documents before registering a client.
+        echo "Материалы навыка не совпадают с документами репозитория. Проверьте поддержку символических ссылок в Git и файловой системе клона." >&2 # Explain the common core.symlinks=false failure.
+        return 1 # Avoid reporting success with unusable reference files.
+    fi # The cloned skill can now supply both required documents.
     for parent in "${parents[@]}"; do # Check both clients before registering either.
         target="$parent/hm-plan" # Preserve any previously installed skill with the same name.
         if [[ -e "$target" || -L "$target" ]] && ! [[ "$target" -ef "$source_dir" ]]; then # Include dangling links in conflict detection.
