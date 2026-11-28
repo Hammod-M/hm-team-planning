@@ -4,10 +4,10 @@
 
 ## Установка одной командой
 
-Для локальных Codex и Claude Code на macOS, Linux или в WSL. Нужны Git, Bash и GitHub CLI с доступом к приватному репозиторию. При первом использовании GitHub CLI войдите через `gh auth login`. В терминале выполните:
+Для локальных Codex и Claude Code на macOS, Linux или в WSL. Для скачивания достаточно Git и Bash. В терминале выполните:
 
 ```bash
-gh repo clone Hammod-M/hm-team-planning ~/.hm-team-planning && bash ~/.hm-team-planning/install.sh
+git clone https://github.com/Hammod-M/hm-team-planning.git ~/.hm-team-planning && bash ~/.hm-team-planning/install.sh
 ```
 
 Откройте новый чат в своём проекте. В Codex напишите `$hm-plan Составь план экспорта отчёта`, в Claude Code — `/hm-plan Составь план экспорта отчёта`. Стандарт и шаблон поставляются вместе с навыком. Если у проекта есть собственный комплект в `docs/planning/`, используется его редакция.
@@ -31,7 +31,7 @@ gh repo clone Hammod-M/hm-team-planning ~/.hm-team-planning && bash ~/.hm-team-p
 
 ## Подключить в рабочем проекте
 
-Один участник с доступом к приватному Hammod-M/hm-team-planning подключает стандарт в целевом проекте. Например, для Darvoza эти изменения должны попасть в ветку самого darvoza_pf.
+Один участник команды подключает стандарт в целевом проекте. Например, для Darvoza эти изменения должны попасть в ветку самого darvoza_pf.
 
 1. Скопируйте [STANDARD.md](STANDARD.md) в `docs/planning/STANDARD.md`, а [шаблон](templates/implementation-plan.md) — в `docs/planning/templates/implementation-plan.md` целевого проекта. Для получения исходников подойдёт `git clone https://github.com/Hammod-M/hm-team-planning.git` в отдельную папку. Соседний клон сам по себе не подключает правила к проекту.
 2. В корневой `AGENTS.md` проекта добавьте абзац ниже. Сохраните существующие правила.
