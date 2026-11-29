@@ -1,0 +1,2 @@
+policy: # Restrict selection to an explicit user invocation.
+  allow_implicit_invocation: false # Preview and delivery share this entry point.
